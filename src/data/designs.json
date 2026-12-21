@@ -1,1 +1,47 @@
-[]
+[
+  {
+    "id": "design-01",
+    "group": "Digilians Assignment",
+    "categoryAr": "تصميم إعلاني — سيارات",
+    "categoryEn": "Automotive Ad Design",
+    "titleAr": "حملة Mitsubishi Outlander — المصرية للسيارات",
+    "titleEn": "Mitsubishi Outlander — Elmasria Auto Ad",
+    "descriptionAr": "تصميم إعلاني متكامل يبرز القيمة العائلية والأمان مع إبراز عرض التقسيط بدون فوائد أو مصاريف إدارية.",
+    "descriptionEn": "Commercial social ad highlighting family space, road safety, and a 12-month 0% interest installment offer.",
+    "image": "/images/designs/digilians_assignment_01.png",
+    "link": null,
+    "badgeAr": "إعلان سوشيال ميديا",
+    "badgeEn": "Social Ad",
+    "isFeatured": true
+  },
+  {
+    "id": "design-02",
+    "group": "Digilians Assignment",
+    "categoryAr": "تصميم موسمي — تهنئة",
+    "categoryEn": "Seasonal Campaign Design",
+    "titleAr": "تهنئة عيد الأضحى — بن العروبة",
+    "titleEn": "Eid Al-Adha Greeting — Bon El-Orouba",
+    "descriptionAr": "تصميم موسمي دافئ يمزج بين الخط العربي والهوية البصرية للعلامة التجارية مع رسالة ترويجية متناغمة.",
+    "descriptionEn": "Warm seasonal greeting blending Arabic calligraphy and brand identity with a cohesive brand tagline.",
+    "image": "/images/designs/digilians_assignment_02.jpg",
+    "link": null,
+    "badgeAr": "تصميم موسمي",
+    "badgeEn": "Seasonal Design",
+    "isFeatured": false
+  },
+  {
+    "id": "design-03",
+    "group": "Digilians Assignment",
+    "categoryAr": "تصميم إبداعي — هوك بصري",
+    "categoryEn": "Creative Social Hook Design",
+    "titleAr": "حملة «عيد قهوة» — بن العروبة",
+    "titleEn": "\"Eid Coffee\" Creative Campaign — Bon El-Orouba",
+    "descriptionAr": "فكرة وتصميم إعلاني يعتمد على التلاعب اللفظي الخفيف (عيد قهوة بدل عيد لحمة) لربط المناسبة بهوية المنتج.",
+    "descriptionEn": "Playful copy-led visual concept tying Eid Al-Adha cultural humor directly to the coffee brand identity.",
+    "image": "/images/designs/digilians_assignment_03.jpg",
+    "link": null,
+    "badgeAr": "فكرة وتصميم",
+    "badgeEn": "Creative Concept",
+    "isFeatured": true
+  }
+]

@@ -46,7 +46,11 @@ const designs = designsData as DesignItem[];
     </div>
 
     {designs.length > 0 ? (
-      <div class="designs-grid" data-designs-grid>
+      <>
+        <div class="designs-group-head">
+          <span class="designs-group-badge">Digilians Assignment</span>
+        </div>
+        <div class="designs-grid" data-designs-grid>
         {designs.map((item) => (
           <article
             class:list={['design-card', { 'design-card--featured': item.isFeatured }]}
@@ -113,7 +117,8 @@ const designs = designsData as DesignItem[];
             </div>
           </article>
         ))}
-      </div>
+        </div>
+      </>
     ) : (
       <div class="designs-empty">
         <div class="designs-empty__icon" aria-hidden="true">🎨</div>
@@ -156,6 +161,32 @@ const designs = designsData as DesignItem[];
     border-top: 1px solid var(--rule);
   }
 
+  .designs-group-head {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.75rem;
+  }
+
+  .designs-group-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1.4rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--surface);
+    border: 1px solid var(--rule-strong);
+    color: var(--brand-primary);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    box-shadow: var(--shadow-sm);
+  }
+
+  html[data-theme='dark'] .designs-group-badge {
+    color: var(--secondary);
+    border-color: rgba(244, 162, 97, 0.35);
+  }
+
   .designs-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -163,13 +194,65 @@ const designs = designsData as DesignItem[];
   }
 
   @media (min-width: 640px) {
-    .designs-grid {
+    .designs-group-head {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.75rem;
+  }
+
+  .designs-group-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1.4rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--surface);
+    border: 1px solid var(--rule-strong);
+    color: var(--brand-primary);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    box-shadow: var(--shadow-sm);
+  }
+
+  html[data-theme='dark'] .designs-group-badge {
+    color: var(--secondary);
+    border-color: rgba(244, 162, 97, 0.35);
+  }
+
+  .designs-grid {
       grid-template-columns: repeat(2, 1fr);
     }
   }
 
   @media (min-width: 1024px) {
-    .designs-grid {
+    .designs-group-head {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.75rem;
+  }
+
+  .designs-group-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1.4rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--surface);
+    border: 1px solid var(--rule-strong);
+    color: var(--brand-primary);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    box-shadow: var(--shadow-sm);
+  }
+
+  html[data-theme='dark'] .designs-group-badge {
+    color: var(--secondary);
+    border-color: rgba(244, 162, 97, 0.35);
+  }
+
+  .designs-grid {
       grid-template-columns: repeat(3, 1fr);
     }
   }
@@ -198,7 +281,7 @@ const designs = designsData as DesignItem[];
   .design-card__media {
     position: relative;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 4 / 5;
     overflow: hidden;
     background-color: #0d1712;
     cursor: pointer;
