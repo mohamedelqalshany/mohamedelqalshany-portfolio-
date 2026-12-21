@@ -50,6 +50,7 @@ const designs = designsData as DesignItem[];
         <div class="designs-group-head">
           <span class="designs-group-badge">Digilians Assignment</span>
         </div>
+        <h3 class="designs-subgroup-title">Static Photo</h3>
         <div class="designs-grid" data-designs-grid>
         {designs.map((item) => (
           <article
@@ -187,6 +188,15 @@ const designs = designsData as DesignItem[];
     border-color: rgba(244, 162, 97, 0.35);
   }
 
+  .designs-subgroup-title {
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+    margin: -0.35rem 0 1.5rem;
+  }
+
   .designs-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -220,6 +230,15 @@ const designs = designsData as DesignItem[];
     border-color: rgba(244, 162, 97, 0.35);
   }
 
+  .designs-subgroup-title {
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+    margin: -0.35rem 0 1.5rem;
+  }
+
   .designs-grid {
       grid-template-columns: repeat(2, 1fr);
     }
@@ -250,6 +269,15 @@ const designs = designsData as DesignItem[];
   html[data-theme='dark'] .designs-group-badge {
     color: var(--secondary);
     border-color: rgba(244, 162, 97, 0.35);
+  }
+
+  .designs-subgroup-title {
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+    margin: -0.35rem 0 1.5rem;
   }
 
   .designs-grid {
