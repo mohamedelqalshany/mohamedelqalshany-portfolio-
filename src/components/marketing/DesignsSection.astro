@@ -1,0 +1,452 @@
+---
+import designsData from '../../data/designs.json';
+
+interface DesignItem {
+  id: string;
+  categoryAr?: string;
+  categoryEn?: string;
+  titleAr: string;
+  titleEn: string;
+  descriptionAr?: string;
+  descriptionEn?: string;
+  image: string;
+  link?: string | null;
+  linkTextAr?: string | null;
+  linkTextEn?: string | null;
+  badgeAr?: string | null;
+  badgeEn?: string | null;
+  isFeatured?: boolean;
+}
+
+interface Props {
+  locale?: 'ar' | 'en';
+}
+
+const { locale = 'ar' } = Astro.props;
+const isAr = locale === 'ar';
+const designs = designsData as DesignItem[];
+---
+
+<section class="section designs-section" id="designs">
+  <div class="ambient-glow ambient-glow--forest" style="top: 12%; right: 6%;" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--terracotta" style="bottom: 12%; left: 6%;" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="section-head section-head--center">
+      <p class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        {isAr ? 'التصميم البصري' : 'Visual Design'}
+      </p>
+      <h2 class="section-head__title">Designs</h2>
+      <p class="section-head__lede">
+        {isAr
+          ? 'مجموعة مختارة من التصاميم البصرية والإعلانية المصممة لجذب الانتباه ودعم الهوية التسويقية.'
+          : 'A curated showcase of visual and advertising designs crafted to capture attention and elevate brand identity.'}
+      </p>
+    </div>
+
+    {designs.length > 0 ? (
+      <div class="designs-grid" data-designs-grid>
+        {designs.map((item) => (
+          <article
+            class:list={['design-card', { 'design-card--featured': item.isFeatured }]}
+            data-design-item
+          >
+            {item.image && (
+              <div class="design-card__media" data-design-media>
+                <img
+                  src={item.image}
+                  alt={isAr ? item.titleAr : item.titleEn}
+                  loading="lazy"
+                  decoding="async"
+                  class="design-card__img"
+                />
+                <div class="design-card__overlay">
+                  <span class="design-zoom-hint">
+                    🔍 {isAr ? 'عرض بالحجم الكامل' : 'View Full Image'}
+                  </span>
+                </div>
+              </div>
+            )}
+
+            <div class="design-card__body">
+              <div class="design-card__header-meta">
+                {(item.categoryAr || item.categoryEn) && (
+                  <span class="design-card__category">
+                    {isAr ? item.categoryAr : item.categoryEn}
+                  </span>
+                )}
+                {item.isFeatured && (
+                  <span class="badge badge--forest">{isAr ? 'مميز ★' : 'Featured ★'}</span>
+                )}
+              </div>
+
+              <h3 class="design-card__title">
+                {isAr ? item.titleAr : item.titleEn}
+              </h3>
+
+              {(item.descriptionAr || item.descriptionEn) && (
+                <p class="design-card__desc">
+                  {isAr ? item.descriptionAr : item.descriptionEn}
+                </p>
+              )}
+
+              {(item.badgeAr || item.badgeEn || item.link) && (
+                <div class="design-card__footer">
+                  <span class="design-card__tag">
+                    {isAr ? item.badgeAr : item.badgeEn}
+                  </span>
+
+                  {item.link && (
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn btn--secondary btn--sm design-link-btn"
+                    >
+                      <span>{isAr ? (item.linkTextAr || 'عرض التصميم') : (item.linkTextEn || 'View Design')}</span>
+                      <span aria-hidden="true" class="link-arrow">↗</span>
+                    </a>
+                  )}
+                </div>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <div class="designs-empty">
+        <div class="designs-empty__icon" aria-hidden="true">🎨</div>
+        <h3 class="designs-empty__title">
+          {isAr ? 'سيتم إضافة التصاميم قريباً' : 'Designs Coming Soon'}
+        </h3>
+        <p class="designs-empty__desc">
+          {isAr
+            ? 'هذا القسم مخصص لعرض أحدث التصاميم الإعلانية والمرئية الخاصة بالحملات والمحتوى.'
+            : 'This space is dedicated to showcasing the latest visual and advertising designs for campaigns and content.'}
+        </p>
+      </div>
+    )}
+
+    {designs.length > 0 && (
+      <div class="design-lightbox" id="design-lightbox" aria-hidden="true">
+        <div class="design-lightbox__backdrop" data-design-lightbox-close></div>
+        <div class="design-lightbox__content">
+          <button
+            class="design-lightbox__close"
+            type="button"
+            data-design-lightbox-close
+            aria-label={isAr ? 'إغلاق المعاينة' : 'Close image preview'}
+          >
+            ✕
+          </button>
+          <img class="design-lightbox__img" id="design-lightbox-img" src="" alt="Full design preview" />
+          <p class="design-lightbox__caption" id="design-lightbox-caption"></p>
+        </div>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .designs-section {
+    position: relative;
+    padding-block: 4.5rem 5.5rem;
+    overflow: hidden;
+    border-top: 1px solid var(--rule);
+  }
+
+  .designs-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  @media (min-width: 640px) {
+    .designs-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .designs-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .design-card {
+    background-color: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .design-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--rule-accent);
+    box-shadow: var(--shadow-md);
+  }
+
+  .design-card--featured {
+    border-color: var(--accent);
+  }
+
+  .design-card__media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background-color: #0d1712;
+    cursor: pointer;
+  }
+
+  .design-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .design-card:hover .design-card__img {
+    transform: scale(1.04);
+  }
+
+  .design-card__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(18, 31, 23, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+  }
+
+  .design-card__media:hover .design-card__overlay {
+    opacity: 1;
+  }
+
+  .design-zoom-hint {
+    background-color: rgba(255, 255, 255, 0.92);
+    color: #121F17;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--radius-pill);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+
+  .design-card__body {
+    padding: 1.35rem 1.35rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.65rem;
+  }
+
+  .design-card__header-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .design-card__category {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--brand-primary);
+  }
+
+  html[data-theme='dark'] .design-card__category {
+    color: var(--secondary);
+  }
+
+  .design-card__title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  .design-card__desc {
+    font-size: 0.875rem;
+    color: var(--ink-secondary);
+    line-height: 1.6;
+    margin: 0;
+    flex: 1;
+  }
+
+  .design-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--rule);
+    margin-top: 0.5rem;
+  }
+
+  .design-card__tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .design-link-btn {
+    text-decoration: none;
+    font-size: 0.78rem;
+    padding: 0.3rem 0.75rem;
+  }
+
+  .link-arrow {
+    display: inline-block;
+    transition: transform var(--transition-fast);
+  }
+
+  .design-link-btn:hover .link-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  /* Empty state */
+  .designs-empty {
+    max-width: 680px;
+    margin-inline: auto;
+    padding: 3.5rem 2rem;
+    text-align: center;
+    background-color: var(--surface);
+    border: 2px dashed var(--rule-strong);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .designs-empty__icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    line-height: 1;
+  }
+
+  .designs-empty__title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 0.65rem;
+  }
+
+  .designs-empty__desc {
+    font-size: 0.95rem;
+    color: var(--ink-secondary);
+    line-height: 1.65;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* Lightbox */
+  .design-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+
+  .design-lightbox.is-open {
+    display: flex;
+  }
+
+  .design-lightbox__backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(10, 20, 15, 0.85);
+    backdrop-filter: blur(8px);
+  }
+
+  .design-lightbox__content {
+    position: relative;
+    z-index: 2;
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .design-lightbox__img {
+    max-width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: var(--radius-md);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  .design-lightbox__close {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0.5rem;
+    line-height: 1;
+  }
+
+  .design-lightbox__caption {
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 0.75rem;
+    text-align: center;
+  }
+</style>
+
+<script>
+  function setupDesignsSection() {
+    const lightbox = document.getElementById('design-lightbox');
+    const lightboxImg = document.getElementById('design-lightbox-img') as HTMLImageElement | null;
+    const lightboxCaption = document.getElementById('design-lightbox-caption');
+    const closeBtns = document.querySelectorAll('[data-design-lightbox-close]');
+
+    if (!lightbox || !lightboxImg) return;
+
+    document.querySelectorAll('[data-design-media]').forEach((media) => {
+      media.addEventListener('click', () => {
+        const img = media.querySelector('.design-card__img') as HTMLImageElement | null;
+        if (img) {
+          lightboxImg.src = img.src;
+          lightboxImg.alt = img.alt;
+          if (lightboxCaption) lightboxCaption.textContent = img.alt;
+          lightbox.classList.add('is-open');
+          lightbox.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+        }
+      });
+    });
+
+    const closeLightbox = () => {
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    };
+
+    closeBtns.forEach((btn) => btn.addEventListener('click', closeLightbox));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
+        closeLightbox();
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', setupDesignsSection);
+</script>
