@@ -1,0 +1,183 @@
+---
+import personalBrandingData from '../../data/personalBranding.json';
+
+interface PersonalBrandingItem {
+  id: string;
+  platform: string;
+  titleAr: string;
+  titleEn: string;
+  badgeAr: string;
+  badgeEn: string;
+  url: string;
+}
+
+interface Props {
+  locale?: 'ar' | 'en';
+}
+
+const { locale = 'ar' } = Astro.props;
+const isAr = locale === 'ar';
+const posts = personalBrandingData as PersonalBrandingItem[];
+---
+
+<section class="section pb-section" id="personal-branding">
+  <div class="ambient-glow ambient-glow--terracotta" style="top: 10%; left: 6%;" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--forest" style="bottom: 10%; right: 6%;" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="section-head section-head--center">
+      <p class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        {isAr ? 'العلامة الشخصية' : 'Personal Brand'}
+      </p>
+      <h2 class="section-head__title">My Personal Branding</h2>
+      <p class="section-head__lede">
+        {isAr
+          ? 'محتوى ومنشورات تعليمية وتطبيقية أشارك من خلالها خبرتي في التسويق وكتابة الإعلانات وصناعة المحتوى.'
+          : 'Educational and practical posts sharing insights on marketing, direct-response copywriting, and content creation.'}
+      </p>
+    </div>
+
+    <div class="pb-grid">
+      {posts.map((post, index) => (
+        <a
+          href={post.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="pb-card"
+        >
+          <div class="pb-card__top">
+            <span class="pb-card__badge">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+              </svg>
+              {isAr ? post.badgeAr : post.badgeEn}
+            </span>
+            <span class="pb-card__num" dir="ltr">0{index + 1}</span>
+          </div>
+
+          <h3 class="pb-card__title">
+            {isAr ? post.titleAr : post.titleEn}
+          </h3>
+
+          <div class="pb-card__footer">
+            <span class="pb-card__cta">
+              {isAr ? 'اقرأ المنشور على فيسبوك' : 'Read Post on Facebook'}
+            </span>
+            <span class="pb-card__arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .pb-section {
+    position: relative;
+    padding-block: 4.5rem 5.5rem;
+    overflow: hidden;
+    border-top: 1px solid var(--rule);
+  }
+
+  .pb-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .pb-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .pb-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .pb-card {
+    background-color: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    text-decoration: none;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .pb-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--rule-accent);
+    box-shadow: var(--shadow-md);
+  }
+
+  .pb-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .pb-card__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--brand-primary);
+    background-color: var(--bg-elevated, rgba(27, 67, 50, 0.08));
+    padding: 0.3rem 0.7rem;
+    border-radius: var(--radius-pill);
+  }
+
+  html[data-theme='dark'] .pb-card__badge {
+    color: var(--secondary);
+    background-color: rgba(244, 162, 97, 0.12);
+  }
+
+  .pb-card__num {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pb-card__title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.55;
+    margin: 0;
+    flex: 1;
+  }
+
+  .pb-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--brand-primary);
+  }
+
+  html[data-theme='dark'] .pb-card__footer {
+    color: var(--secondary);
+  }
+
+  .pb-card__arrow {
+    display: inline-block;
+    transition: transform var(--transition-fast);
+  }
+
+  .pb-card:hover .pb-card__arrow {
+    transform: translate(3px, -3px);
+  }
+</style>
