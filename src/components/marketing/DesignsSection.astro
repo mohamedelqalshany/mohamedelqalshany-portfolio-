@@ -3,6 +3,8 @@ import designsData from '../../data/designs.json';
 
 interface DesignItem {
   id: string;
+  group?: string;
+  subgroup?: string;
   categoryAr?: string;
   categoryEn?: string;
   titleAr: string;
@@ -10,6 +12,7 @@ interface DesignItem {
   descriptionAr?: string;
   descriptionEn?: string;
   image: string;
+  slides?: string[];
   link?: string | null;
   linkTextAr?: string | null;
   linkTextEn?: string | null;
@@ -25,6 +28,8 @@ interface Props {
 const { locale = 'ar' } = Astro.props;
 const isAr = locale === 'ar';
 const designs = designsData as DesignItem[];
+const staticDesigns = designs.filter((item) => item.subgroup !== 'Carousel');
+const carouselDesigns = designs.filter((item) => item.subgroup === 'Carousel');
 ---
 
 <section class="section designs-section" id="designs">
@@ -52,7 +57,7 @@ const designs = designsData as DesignItem[];
         </div>
         <h3 class="designs-subgroup-title">Static Photo</h3>
         <div class="designs-grid" data-designs-grid>
-        {designs.map((item) => (
+        {staticDesigns.map((item) => (
           <article
             class:list={['design-card', { 'design-card--featured': item.isFeatured }]}
             data-design-item
@@ -119,6 +124,121 @@ const designs = designsData as DesignItem[];
           </article>
         ))}
         </div>
+
+        {carouselDesigns.length > 0 && (
+          <div class="designs-subgroup">
+            <h3 class="designs-subgroup-title designs-subgroup-title--spaced">Carousel</h3>
+            <div class="designs-grid designs-grid--carousel" data-designs-carousel-grid>
+              {carouselDesigns.map((item) => {
+                const slides = item.slides && item.slides.length > 0 ? item.slides : [item.image];
+                const title = isAr ? item.titleAr : item.titleEn;
+                return (
+                  <article
+                    class:list={['design-card', 'design-card--carousel', { 'design-card--featured': item.isFeatured }]}
+                    data-design-item
+                  >
+                    <div
+                      class="design-card__media design-card__media--carousel"
+                      data-design-media
+                      data-carousel-slides={JSON.stringify(slides)}
+                      data-carousel-index="0"
+                      data-carousel-title={title}
+                    >
+                      <img
+                        src={slides[0]}
+                        alt={title}
+                        loading="lazy"
+                        decoding="async"
+                        class="design-card__img"
+                        data-carousel-img
+                      />
+                      <div class="design-card__overlay">
+                        <span class="design-zoom-hint">
+                          🔍 {isAr ? 'عرض بالحجم الكامل' : 'View Full Image'}
+                        </span>
+                      </div>
+
+                      {slides.length > 1 && (
+                        <>
+                          <span class="design-carousel-counter" data-carousel-counter dir="ltr">
+                            1 / {slides.length}
+                          </span>
+                          <button
+                            type="button"
+                            class="design-carousel-btn design-carousel-btn--prev"
+                            data-carousel-prev
+                            aria-label={isAr ? 'الشريحة السابقة' : 'Previous slide'}
+                          >
+                            ‹
+                          </button>
+                          <button
+                            type="button"
+                            class="design-carousel-btn design-carousel-btn--next"
+                            data-carousel-next
+                            aria-label={isAr ? 'الشريحة التالية' : 'Next slide'}
+                          >
+                            ›
+                          </button>
+                          <div class="design-carousel-dots" data-carousel-dots dir="ltr">
+                            {slides.map((_, idx) => (
+                              <button
+                                type="button"
+                                class:list={['design-carousel-dot', { 'is-active': idx === 0 }]}
+                                data-carousel-dot={idx}
+                                aria-label={isAr ? `الشريحة ${idx + 1}` : `Slide ${idx + 1}`}
+                              />
+                            ))}
+                          </div>
+                        </>
+                      )}
+                    </div>
+
+                    <div class="design-card__body">
+                      <div class="design-card__header-meta">
+                        {(item.categoryAr || item.categoryEn) && (
+                          <span class="design-card__category">
+                            {isAr ? item.categoryAr : item.categoryEn}
+                          </span>
+                        )}
+                        {item.isFeatured && (
+                          <span class="badge badge--forest">{isAr ? 'مميز ★' : 'Featured ★'}</span>
+                        )}
+                      </div>
+
+                      <h3 class="design-card__title">{title}</h3>
+
+                      {(item.descriptionAr || item.descriptionEn) && (
+                        <p class="design-card__desc">
+                          {isAr ? item.descriptionAr : item.descriptionEn}
+                        </p>
+                      )}
+
+                      {(item.badgeAr || item.badgeEn || item.link) && (
+                        <div class="design-card__footer">
+                          <span class="design-card__tag">
+                            {isAr ? item.badgeAr : item.badgeEn}
+                          </span>
+
+                          {item.link && (
+                            <a
+                              href={item.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="btn btn--secondary btn--sm design-link-btn"
+                            >
+                              <span>{isAr ? (item.linkTextAr || 'عرض التصميم') : (item.linkTextEn || 'View Design')}</span>
+                              <span aria-hidden="true" class="link-arrow">↗</span>
+                            </a>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </>
     ) : (
       <div class="designs-empty">
@@ -146,8 +266,27 @@ const designs = designsData as DesignItem[];
           >
             ✕
           </button>
+          <button
+            class="design-lightbox__nav design-lightbox__nav--prev"
+            id="design-lightbox-prev"
+            type="button"
+            aria-label={isAr ? 'الشريحة السابقة' : 'Previous slide'}
+            hidden
+          >
+            ‹
+          </button>
           <img class="design-lightbox__img" id="design-lightbox-img" src="" alt="Full design preview" />
+          <button
+            class="design-lightbox__nav design-lightbox__nav--next"
+            id="design-lightbox-next"
+            type="button"
+            aria-label={isAr ? 'الشريحة التالية' : 'Next slide'}
+            hidden
+          >
+            ›
+          </button>
           <p class="design-lightbox__caption" id="design-lightbox-caption"></p>
+          <span class="design-lightbox__counter" id="design-lightbox-counter" dir="ltr" hidden></span>
         </div>
       </div>
     )}
@@ -519,6 +658,156 @@ const designs = designsData as DesignItem[];
     margin-top: 0.75rem;
     text-align: center;
   }
+
+  .design-lightbox__counter {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-top: 0.25rem;
+  }
+
+  .design-lightbox__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(18, 31, 23, 0.78);
+    color: #fff;
+    font-size: 1.5rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 3;
+    transition: background-color var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .design-lightbox__nav[hidden] {
+    display: none;
+  }
+
+  .design-lightbox__nav:hover {
+    background: rgba(18, 31, 23, 0.95);
+  }
+
+  .design-lightbox__nav--prev {
+    left: -3.25rem;
+  }
+
+  .design-lightbox__nav--next {
+    right: -3.25rem;
+  }
+
+  @media (max-width: 640px) {
+    .design-lightbox__nav--prev {
+      left: 0.5rem;
+    }
+
+    .design-lightbox__nav--next {
+      right: 0.5rem;
+    }
+  }
+
+  /* Carousel Subgroup */
+  .designs-subgroup {
+    margin-top: 3rem;
+  }
+
+  .designs-subgroup-title--spaced {
+    margin-top: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .designs-grid--carousel {
+      grid-template-columns: repeat(2, minmax(0, 420px));
+      justify-content: center;
+    }
+  }
+
+  .design-carousel-counter {
+    position: absolute;
+    top: 0.7rem;
+    left: 0.7rem;
+    z-index: 3;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background: rgba(18, 31, 23, 0.78);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    backdrop-filter: blur(4px);
+    pointer-events: none;
+  }
+
+  .design-carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 2.15rem;
+    height: 2.15rem;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(18, 31, 23, 0.72);
+    color: #fff;
+    font-size: 1.3rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    transition: background-color var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .design-carousel-btn:hover {
+    background: rgba(18, 31, 23, 0.94);
+    transform: translateY(-50%) scale(1.06);
+  }
+
+  .design-carousel-btn--prev {
+    left: 0.6rem;
+  }
+
+  .design-carousel-btn--next {
+    right: 0.6rem;
+  }
+
+  .design-carousel-dots {
+    position: absolute;
+    bottom: 0.65rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.28rem 0.55rem;
+    border-radius: var(--radius-pill);
+    background: rgba(18, 31, 23, 0.62);
+    backdrop-filter: blur(4px);
+  }
+
+  .design-carousel-dot {
+    width: 0.42rem;
+    height: 0.42rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    transition: background-color var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .design-carousel-dot.is-active {
+    background: #fff;
+    transform: scale(1.25);
+  }
 </style>
 
 <script>
@@ -526,22 +815,112 @@ const designs = designsData as DesignItem[];
     const lightbox = document.getElementById('design-lightbox');
     const lightboxImg = document.getElementById('design-lightbox-img') as HTMLImageElement | null;
     const lightboxCaption = document.getElementById('design-lightbox-caption');
+    const lightboxCounter = document.getElementById('design-lightbox-counter');
+    const lightboxPrev = document.getElementById('design-lightbox-prev');
+    const lightboxNext = document.getElementById('design-lightbox-next');
     const closeBtns = document.querySelectorAll('[data-design-lightbox-close]');
 
     if (!lightbox || !lightboxImg) return;
 
+    let activeSlides: string[] = [];
+    let activeSlideIndex = 0;
+    let activeTitle = '';
+
+    const updateLightboxSlide = () => {
+      if (activeSlides.length === 0) return;
+      lightboxImg.src = activeSlides[activeSlideIndex];
+      lightboxImg.alt = activeTitle;
+      if (lightboxCaption) lightboxCaption.textContent = activeTitle;
+
+      const isMulti = activeSlides.length > 1;
+      if (lightboxPrev) lightboxPrev.hidden = !isMulti;
+      if (lightboxNext) lightboxNext.hidden = !isMulti;
+      if (lightboxCounter) {
+        lightboxCounter.hidden = !isMulti;
+        if (isMulti) {
+          lightboxCounter.textContent = `${activeSlideIndex + 1} / ${activeSlides.length}`;
+        }
+      }
+    };
+
+    const setCarouselSlide = (media: Element, nextIndex: number) => {
+      const rawSlides = media.getAttribute('data-carousel-slides');
+      if (!rawSlides) return;
+      const slides = JSON.parse(rawSlides) as string[];
+      if (!slides.length) return;
+
+      const wrapped = ((nextIndex % slides.length) + slides.length) % slides.length;
+      media.setAttribute('data-carousel-index', String(wrapped));
+
+      const img = media.querySelector('[data-carousel-img]') as HTMLImageElement | null;
+      if (img) img.src = slides[wrapped];
+
+      const counter = media.querySelector('[data-carousel-counter]');
+      if (counter) counter.textContent = `${wrapped + 1} / ${slides.length}`;
+
+      media.querySelectorAll('[data-carousel-dot]').forEach((dot, idx) => {
+        dot.classList.toggle('is-active', idx === wrapped);
+      });
+    };
+
+    document.querySelectorAll('[data-carousel-slides]').forEach((media) => {
+      const prevBtn = media.querySelector('[data-carousel-prev]');
+      const nextBtn = media.querySelector('[data-carousel-next]');
+
+      prevBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const current = Number(media.getAttribute('data-carousel-index') || '0');
+        setCarouselSlide(media, current - 1);
+      });
+
+      nextBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const current = Number(media.getAttribute('data-carousel-index') || '0');
+        setCarouselSlide(media, current + 1);
+      });
+
+      media.querySelectorAll('[data-carousel-dot]').forEach((dot) => {
+        dot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const idx = Number(dot.getAttribute('data-carousel-dot') || '0');
+          setCarouselSlide(media, idx);
+        });
+      });
+    });
+
     document.querySelectorAll('[data-design-media]').forEach((media) => {
       media.addEventListener('click', () => {
-        const img = media.querySelector('.design-card__img') as HTMLImageElement | null;
-        if (img) {
-          lightboxImg.src = img.src;
-          lightboxImg.alt = img.alt;
-          if (lightboxCaption) lightboxCaption.textContent = img.alt;
-          lightbox.classList.add('is-open');
-          lightbox.setAttribute('aria-hidden', 'false');
-          document.body.style.overflow = 'hidden';
+        const rawSlides = media.getAttribute('data-carousel-slides');
+        if (rawSlides) {
+          activeSlides = JSON.parse(rawSlides) as string[];
+          activeSlideIndex = Number(media.getAttribute('data-carousel-index') || '0');
+          activeTitle = media.getAttribute('data-carousel-title') || '';
+        } else {
+          const img = media.querySelector('.design-card__img') as HTMLImageElement | null;
+          if (!img) return;
+          activeSlides = [img.src];
+          activeSlideIndex = 0;
+          activeTitle = img.alt;
         }
+        updateLightboxSlide();
+        lightbox.classList.add('is-open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
       });
+    });
+
+    lightboxPrev?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (activeSlides.length <= 1) return;
+      activeSlideIndex = (activeSlideIndex - 1 + activeSlides.length) % activeSlides.length;
+      updateLightboxSlide();
+    });
+
+    lightboxNext?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (activeSlides.length <= 1) return;
+      activeSlideIndex = (activeSlideIndex + 1) % activeSlides.length;
+      updateLightboxSlide();
     });
 
     const closeLightbox = () => {
@@ -553,8 +932,15 @@ const designs = designsData as DesignItem[];
     closeBtns.forEach((btn) => btn.addEventListener('click', closeLightbox));
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
+      if (!lightbox.classList.contains('is-open')) return;
+      if (e.key === 'Escape') {
         closeLightbox();
+      } else if (e.key === 'ArrowLeft' && activeSlides.length > 1) {
+        activeSlideIndex = (activeSlideIndex - 1 + activeSlides.length) % activeSlides.length;
+        updateLightboxSlide();
+      } else if (e.key === 'ArrowRight' && activeSlides.length > 1) {
+        activeSlideIndex = (activeSlideIndex + 1) % activeSlides.length;
+        updateLightboxSlide();
       }
     });
   }

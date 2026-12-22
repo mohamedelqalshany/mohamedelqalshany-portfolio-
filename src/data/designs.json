@@ -2,6 +2,7 @@
   {
     "id": "design-01",
     "group": "Digilians Assignment",
+    "subgroup": "Static Photo",
     "categoryAr": "تصميم إعلاني — سيارات",
     "categoryEn": "Automotive Ad Design",
     "titleAr": "حملة Mitsubishi Outlander — المصرية للسيارات",
@@ -17,6 +18,7 @@
   {
     "id": "design-02",
     "group": "Digilians Assignment",
+    "subgroup": "Static Photo",
     "categoryAr": "تصميم موسمي — تهنئة",
     "categoryEn": "Seasonal Campaign Design",
     "titleAr": "تهنئة عيد الأضحى — بن العروبة",
@@ -32,6 +34,7 @@
   {
     "id": "design-03",
     "group": "Digilians Assignment",
+    "subgroup": "Static Photo",
     "categoryAr": "تصميم إبداعي — هوك بصري",
     "categoryEn": "Creative Social Hook Design",
     "titleAr": "حملة «عيد قهوة» — بن العروبة",
@@ -42,6 +45,60 @@
     "link": null,
     "badgeAr": "فكرة وتصميم",
     "badgeEn": "Creative Concept",
+    "isFeatured": true
+  },
+  {
+    "id": "carousel-01",
+    "group": "Digilians Assignment",
+    "subgroup": "Carousel",
+    "categoryAr": "كاروسيل تعليمي — تسويق",
+    "categoryEn": "Educational Carousel — Marketing",
+    "titleAr": "نموذج AIDA Marketing Funnel مع Nike",
+    "titleEn": "AIDA Marketing Funnel with Nike",
+    "descriptionAr": "كاروسيل تعليمي من 9 شرائح يشرح مراحل قمع التسويق (الانتباه، الاهتمام، الرغبة، الفعل) مع تطبيق عملي على علامة Nike.",
+    "descriptionEn": "9-slide educational carousel breaking down the AIDA Marketing Funnel stages with practical examples from Nike.",
+    "image": "/images/designs/digilians_carousel_01_slide_01.png",
+    "slides": [
+      "/images/designs/digilians_carousel_01_slide_01.png",
+      "/images/designs/digilians_carousel_01_slide_02.png",
+      "/images/designs/digilians_carousel_01_slide_03.png",
+      "/images/designs/digilians_carousel_01_slide_04.png",
+      "/images/designs/digilians_carousel_01_slide_05.png",
+      "/images/designs/digilians_carousel_01_slide_06.png",
+      "/images/designs/digilians_carousel_01_slide_07.png",
+      "/images/designs/digilians_carousel_01_slide_08.png",
+      "/images/designs/digilians_carousel_01_slide_09.png"
+    ],
+    "link": null,
+    "badgeAr": "كاروسيل (9 شرائح)",
+    "badgeEn": "Carousel (9 Slides)",
+    "isFeatured": true
+  },
+  {
+    "id": "carousel-02",
+    "group": "Digilians Assignment",
+    "subgroup": "Carousel",
+    "categoryAr": "كاروسيل محتوى — تسويق",
+    "categoryEn": "Content Carousel — Marketing",
+    "titleAr": "أهم أقوال فيليب كوتلر في التسويق",
+    "titleEn": "Top Philip Kotler Marketing Quotes",
+    "descriptionAr": "كاروسيل من 9 شرائح يستعرض أبرز أقوال ومبادئ فيليب كوتلر في التسويق الحديث وفهم العملاء وبناء العلاقات.",
+    "descriptionEn": "9-slide carousel highlighting key quotes and principles by Philip Kotler on modern marketing and customer focus.",
+    "image": "/images/designs/digilians_carousel_02_slide_01.png",
+    "slides": [
+      "/images/designs/digilians_carousel_02_slide_01.png",
+      "/images/designs/digilians_carousel_02_slide_02.png",
+      "/images/designs/digilians_carousel_02_slide_03.png",
+      "/images/designs/digilians_carousel_02_slide_04.png",
+      "/images/designs/digilians_carousel_02_slide_05.png",
+      "/images/designs/digilians_carousel_02_slide_06.png",
+      "/images/designs/digilians_carousel_02_slide_07.png",
+      "/images/designs/digilians_carousel_02_slide_08.png",
+      "/images/designs/digilians_carousel_02_slide_09.png"
+    ],
+    "link": null,
+    "badgeAr": "كاروسيل (9 شرائح)",
+    "badgeEn": "Carousel (9 Slides)",
     "isFeatured": true
   }
 ]
